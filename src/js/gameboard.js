@@ -21,42 +21,31 @@ class GameBoard {
             throw new Error("Index out of range");
         }
 
-        if(orientation === "horizontal") {
-            if(colStart + ship.length > 10) {
-                throw new Error("Index out of range");
-            }
-        }
-
-        if(orientation === "vertical") {
-            if(rowStart + ship.length > 10) {
-                throw new Error("Index out of range");
-            }
-        }
-
-
         if(orientation !== "vertical" && orientation !== "horizontal") {
-            throw new Error("Mistyped orientation");
+            throw new Error("Mis-typed orientation");
         }
 
-        if(orientation === "horizontal") {
-            for(let i = 0; i < ship.length; i++) {
-                if(this.board[rowStart][colStart + i] !== null) {
-                    throw new Error("Ship placement will cause overlapping ship")
-                }
-            }
-            for(let i = 0; i < ship.length; i++) {
-                this.board[rowStart][colStart + i] = ship;
+        const isHorizontal = orientation === "horizontal";
+        const rowDelta = isHorizontal ? 0 : 1;
+        const colDelta = isHorizontal ? 1 : 0;
+
+        const endRow = rowStart + rowDelta * (ship.length - 1);
+        const endCol = colStart + colDelta * (ship.length - 1);
+        if(endRow > 9 || endCol > 9) {
+            throw new Error("Index out of range");
+        }
+
+
+        for(let i = 0; i < ship.length; i++) {
+            if(this.board[rowStart + rowDelta * i][colStart + colDelta * i] !== null) {
+                throw new Error("Ship placement will cause overlapping ships")
             }
         }
-        if(orientation === "vertical") {
-            for(let i = 0; i < ship.length; i++) {
-                if(this.board[rowStart + i][colStart] !== null) {
-                    throw new Error("Ship placement will cause overlapping ship")
-                }
-            }
-            for(let i = 0; i < ship.length; i++) {
-                this.board[rowStart + i][colStart] = ship;
-            }
+
+        for(let i = 0; i < ship.length; i++) {
+            const row = rowStart + rowDelta * i;
+            const col = colStart + colDelta * i;
+            this.board[row][col] = ship;
         }
     }
 }

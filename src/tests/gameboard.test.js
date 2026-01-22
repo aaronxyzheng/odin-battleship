@@ -10,7 +10,7 @@ test("Constructor creates a 10x10 gameboard", () => {
     expect(gameBoard.board[0][0]).toBe(null); // Cells start off as null
 });
 
-test("Gameboard can place ships", () => {
+test("Gameboard can place ships (horizontal)", () => {
     const gameBoard = new GameBoard();
     const ship = new Ship(3);
 
@@ -21,7 +21,7 @@ test("Gameboard can place ships", () => {
     expect(gameBoard.board[2][5]).toBe(ship);
 });
 
-test("Gameboard can place ships", () => {
+test("Gameboard can place ships (vertical)", () => {
     const gameBoard = new GameBoard();
     const ship = new Ship(3);
 
