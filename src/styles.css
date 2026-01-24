@@ -1,0 +1,69 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+}
+
+.player-container {
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+}
+
+.banner {
+    border: 2px solid black;
+    box-shadow: 2px 2px 0px 0px #000000;
+    padding: 10px 30px;
+    border-radius: 10px;
+    font-size: 30px;
+}
+
+.player {
+    --primary-color: #699bf7;
+    background-color: #699bf7;
+}
+
+.opponent {
+    --primary-color: #ff8577;
+    background-color: #ff8577;
+}
+
+.board {
+    --board-dimension: 600px;
+    --board-border-size: 0px;
+    --board-gap: 7px;
+
+    border: var(--board-border-size) solid red;
+    height: var(--board-dimension);
+    width: var(--board-dimension);
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--board-gap);
+}
+
+.cell {
+    --cell-dimension: calc((var(--board-dimension) - 2 * var(--board-border-size) - var(--board-gap) * 9) / 10);
+
+    width: var(--cell-dimension);
+    height: var(--cell-dimension);
+    border-radius: 5px;
+
+    border: 2px solid black;
+    box-shadow: 2px 2px 0px 0px #000000;
+    background-color: #ffffff;
+}
+
+.cell:hover{
+    background-color: var(--primary-color) !important;
+}

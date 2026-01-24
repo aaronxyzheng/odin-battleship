@@ -75,6 +75,10 @@ class GameBoard {
         }
         return allSunk;
     }
+
+    static createEmptyBoard() {
+        document
+    }
 }
 
 
