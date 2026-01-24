@@ -1,6 +1,14 @@
+class Cell {
+    constructor(ship = null) {
+        this.hit = false;
+        this.ship = ship;
+    }
+}
+
 class GameBoard {
     constructor() {
         this.board = this.#createGrid();
+        this.ships = []
     }
 
     #createGrid() {
@@ -8,7 +16,7 @@ class GameBoard {
         for(let i = 1; i <= 10; i++) {
             const row = [];
             for(let j = 1; j <= 10; j++) {
-                row.push(null)
+                row.push(new Cell());
             }
             grid.push(row);
         }
@@ -37,7 +45,7 @@ class GameBoard {
 
 
         for(let i = 0; i < ship.length; i++) {
-            if(this.board[rowStart + rowDelta * i][colStart + colDelta * i] !== null) {
+            if(this.board[rowStart + rowDelta * i][colStart + colDelta * i].ship !== null) {
                 throw new Error("Ship placement will cause overlapping ships")
             }
         }
@@ -45,8 +53,27 @@ class GameBoard {
         for(let i = 0; i < ship.length; i++) {
             const row = rowStart + rowDelta * i;
             const col = colStart + colDelta * i;
-            this.board[row][col] = ship;
+            this.board[row][col].ship = ship;
         }
+        this.ships.push(ship);
+    }
+
+    receiveAttack(x, y) {
+        const cell = this.board[x][y];
+        if(cell.hit === false) {
+            cell.hit = true;
+            if(cell.ship) cell.ship.hit();
+        }
+    }
+
+    allShipsSunk() {
+        let allSunk = true;
+        for(let ship of this.ships) {
+            if(!ship.isSunk()) {
+                allSunk = false;
+            }
+        }
+        return allSunk;
     }
 }
 

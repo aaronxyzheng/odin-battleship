@@ -1,13 +1,15 @@
 import GameBoard from "../js/gameboard";
 import Ship from "../js/ship";
 
+// Test placeShip()
 test("Constructor creates a 10x10 gameboard", () => {
     const gameBoard = new GameBoard();
 
     expect(Array.isArray(gameBoard.board)).toBe(true); // Is Array
     expect(gameBoard.board.length).toBe(10); // 10 Rows;
     expect(gameBoard.board[0].length).toBe(10); // Each row has 10 cells;
-    expect(gameBoard.board[0][0]).toBe(null); // Cells start off as null
+    expect(gameBoard.board[0][0].hit).toBe(false);
+    expect(gameBoard.board[0][0].ship).toBe(null);
 });
 
 test("Gameboard can place ships (horizontal)", () => {
@@ -16,9 +18,9 @@ test("Gameboard can place ships (horizontal)", () => {
 
     gameBoard.placeShip(ship, 2, 3, "horizontal");
 
-    expect(gameBoard.board[2][3]).toBe(ship);
-    expect(gameBoard.board[2][4]).toBe(ship);
-    expect(gameBoard.board[2][5]).toBe(ship);
+    expect(gameBoard.board[2][3].ship).toBe(ship);
+    expect(gameBoard.board[2][4].ship).toBe(ship);
+    expect(gameBoard.board[2][5].ship).toBe(ship);
 });
 
 test("Gameboard can place ships (vertical)", () => {
@@ -27,9 +29,9 @@ test("Gameboard can place ships (vertical)", () => {
 
     gameBoard.placeShip(ship, 2, 3, "vertical");
 
-    expect(gameBoard.board[2][3]).toBe(ship);
-    expect(gameBoard.board[3][3]).toBe(ship);
-    expect(gameBoard.board[4][3]).toBe(ship);
+    expect(gameBoard.board[2][3].ship).toBe(ship);
+    expect(gameBoard.board[3][3].ship).toBe(ship);
+    expect(gameBoard.board[4][3].ship).toBe(ship);
 });
 
 test("placeShip() returns error if coordiantes are out of range", () => {
@@ -73,3 +75,26 @@ test("placeShip() returns error if orientation is mistyped", () => {
 
     expect(() => gameBoard.placeShip(ship, 1, 3, "typo")).toThrow();
 });
+
+// Test allShipsSunk() 
+
+test("All Ships Sunk (1)" , () => {
+    const gameBoard = new GameBoard();
+    const ship1 = new Ship(3);
+    const ship2 = new Ship(3);
+
+    gameBoard.placeShip(ship1, 0, 0, "horizontal");
+    gameBoard.placeShip(ship2, 7, 9, "vertical");
+
+    gameBoard.receiveAttack(0, 0);
+    gameBoard.receiveAttack(0, 1);
+    gameBoard.receiveAttack(0, 2);
+
+    expect(gameBoard.allShipsSunk()).toBe(false);
+
+    gameBoard.receiveAttack(7, 9);
+    gameBoard.receiveAttack(8, 9);
+    gameBoard.receiveAttack(9, 9);
+
+    expect(gameBoard.allShipsSunk()).toBe(true);
+})
