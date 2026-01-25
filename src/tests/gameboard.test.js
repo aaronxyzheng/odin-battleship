@@ -1,5 +1,5 @@
-import GameBoard from "../js/gameboard";
-import Ship from "../js/ship";
+import GameBoard from "../js/classes/gameboard";
+import Ship from "../js/classes/ship";
 
 // Test placeShip()
 test("Constructor creates a 10x10 gameboard", () => {

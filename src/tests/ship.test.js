@@ -1,4 +1,4 @@
-import Ship from "../js/ship";
+import Ship from "../js/classes/ship";
 
 
 test("Expect working constructor", () => {

@@ -2,13 +2,17 @@
     box-sizing: border-box;
     margin: 0;
     padding: 0;
+    font-family: "Roboto"
 }
 
 body {
     height: 100vh;
+    padding: 75px;
     display: flex;
-    align-items: stretch;
-    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 25px;
+    background-color: #699bf7;
 }
 
 .player-container {
@@ -18,52 +22,57 @@ body {
     flex: 1;
     align-items: center;
     justify-content: center;
+    background-color: var(--primary-color);
 }
 
-.banner {
+.banner{
     border: 2px solid black;
     box-shadow: 2px 2px 0px 0px #000000;
     padding: 10px 30px;
     border-radius: 10px;
     font-size: 30px;
+    height: 60px;
+    background-color: white;
+}
+
+button {
+    border: 2px solid black;
+    box-shadow: 2px 2px 0px 0px #000000;
+    border-radius: 10px;
+    padding: 20px;
+    background-color: white;
+}
+
+button:hover {
+    background-color: rgba(0, 0, 0, 0.1)
 }
 
 .player {
     --primary-color: #699bf7;
-    background-color: #699bf7;
 }
 
 .opponent {
     --primary-color: #ff8577;
-    background-color: #ff8577;
 }
 
 .board {
-    --board-dimension: 600px;
-    --board-border-size: 0px;
-    --board-gap: 7px;
+    display: grid;
+    grid-template-columns: 40px repeat(10, 50px);
+    grid-template-rows: 40px repeat(10, 50px);
+    gap: 5px;
+}
 
-    border: var(--board-border-size) solid red;
-    height: var(--board-dimension);
-    width: var(--board-dimension);
-
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--board-gap);
+.board .coordinate {
+    align-self: center;
+    justify-self: center;
+    font-size: 20px;
 }
 
 .cell {
-    --cell-dimension: calc((var(--board-dimension) - 2 * var(--board-border-size) - var(--board-gap) * 9) / 10);
-
-    width: var(--cell-dimension);
-    height: var(--cell-dimension);
     border-radius: 5px;
-
     border: 2px solid black;
     box-shadow: 2px 2px 0px 0px #000000;
     background-color: #ffffff;
 }
 
-.cell:hover{
-    background-color: var(--primary-color) !important;
-}
+

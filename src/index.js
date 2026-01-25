@@ -1,21 +1,14 @@
 import "./styles.css";
-import GameBoard from "./js/gameboard";
-import { humanPlayer, computerPlayer } from "./js/player";
+import { humanPlayer, computerPlayer } from "./js/classes/player";
+import shipPlaceMenu from "./js/dom/shipPlacing";
 
 class App {
     constructor() {
-        this.createBoards();
-    }
-
-    createBoards() {
-        const boards = document.querySelectorAll(".board");
-        for(let board of boards) {
-            for(let i = 1; i <= 100; i++) {
-                const cell = document.createElement("div");
-                cell.classList.add("cell");
-                board.appendChild(cell);
-            }
-        }
+        this.player1 = new humanPlayer();
+        this.player2 = new computerPlayer();
+        // const user = 
+        this.player1.setShipPosition();
+        //this.player2.setShipPosition();
     }
 }
 
