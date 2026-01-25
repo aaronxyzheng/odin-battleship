@@ -1,9 +1,9 @@
 import GameBoard from "../classes/gameboard";
+import Ship from "../classes/ship";
 
 class shipPlaceMenu {
     constructor(playerBoard) {
         // Variables
-        this.board = playerBoard;
         this.boardDOM = GameBoard.createDOM();
         this.ships = [
             ["carrier", 5],
@@ -43,20 +43,18 @@ class shipPlaceMenu {
             const x = parseInt(cell.getAttribute("x-axis"));
             const y = parseInt(cell.getAttribute("y-axis"));
 
+            const values = [x, y, shipLength];
+
             cell.addEventListener("mouseenter", () => {
                 this.clearHighlighted()
-                const values = [x, y, shipLength, orientation];
-                const canHighlight = this.canHighlight(...values);
-                this.highlight(...values, canHighlight)
+                const canHighlight = this.canHighlight(...values, orientation);
+                this.highlight(...values, orientation, canHighlight)
             })
 
             cell.addEventListener("click", () => {
-                if(this.canPlace(x, y)) {
-                    this.board.placeShip(...[new Ship(shipLength), y, x, orientation])
-                    shipIndex++;
-                    if(shipIndex >= this.ships.length) {
-                        console.log("All Ships picked")
-                    }
+                if(this.canHighlight(...values, orientation)) {
+                    this.placedShips.push([new Ship(shipLength), y, x, orientation])
+                    this.highlight(...values, orientation , true, true)
                 }      
             })
         }
@@ -96,19 +94,24 @@ class shipPlaceMenu {
         return true;
     }
     
-    highlight(x, y, shipLength, orientation, canHighlight) {
+    highlight(x, y, shipLength, orientation, canHighlight, isShip = false) {
         if(canHighlight) {
             let xDelta = 0, yDelta = 0;
             orientation === "vertical" ? yDelta++ : xDelta++;
             for(let i = 0; i < shipLength; i++) {
                 const currentCell = document.querySelector(`.cell[x-axis="${x + xDelta * i}"][y-axis="${y + yDelta * i}"]`);
                 currentCell.style.backgroundColor = "#699bf7";
+                if(isShip) currentCell.setAttribute("isShip", "true");
             }
         } else {
             const cell = document.querySelector(`.cell[x-axis="${x}"][y-axis="${y}"]`);
-            cell.style.backgroundColor = "#ff8577";
+            if(!cell.hasAttribute("isShip")) {
+                cell.style.backgroundColor = "#ff8577";
+            }
         }   
     }
+
+
 }
 
 export default shipPlaceMenu;
