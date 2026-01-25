@@ -24,6 +24,30 @@ class GameBoard {
         return grid;
     }
 
+    canPlace(ship, rowStart, colStart, orientation) {
+        if (rowStart < 0 || rowStart > 9 || colStart < 0 || colStart > 9) {
+            return false
+        }
+
+        const isHorizontal = orientation === "horizontal";
+        const rowDelta = isHorizontal ? 0 : 1;
+        const colDelta = isHorizontal ? 1 : 0;
+
+        const endRow = rowStart + rowDelta * (ship.length - 1);
+        const endCol = colStart + colDelta * (ship.length - 1);
+        if (endRow > 9 || endCol > 9) {
+            return false
+        }
+
+        for (let i = 0; i < ship.length; i++) {
+            if (this.board[rowStart + rowDelta * i][colStart + colDelta * i].ship !== null) {
+               return false;
+            }
+        }
+
+        return true;
+    }
+
     placeShip(ship, rowStart, colStart, orientation) {
 
         if (rowStart < 0 || rowStart > 9 || colStart < 0 || colStart > 9) {

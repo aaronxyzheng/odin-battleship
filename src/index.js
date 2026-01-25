@@ -6,9 +6,10 @@ class App {
     constructor() {
         this.player1 = new humanPlayer();
         this.player2 = new computerPlayer();
-        // const user = 
+        // const user =
         this.player1.setShipPosition();
-        //this.player2.setShipPosition();
+        this.player2.setShipPosition();
+        console.log(this.player2.gameBoard);
     }
 }
 

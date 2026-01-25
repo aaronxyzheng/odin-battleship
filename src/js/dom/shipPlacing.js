@@ -25,6 +25,16 @@ class shipPlaceMenu {
 
     placeBoard() {
         const body = document.querySelector("body");
+
+        const banner = document.createElement("div");
+        banner.classList.add("banner");
+        banner.textContent = "Place your ships";
+        body.appendChild(banner);
+
+        const button = document.createElement("button");
+        button.textContent = "Toggle Axis";
+        body.appendChild(button);
+
         body.appendChild(this.boardDOM);
     }
 
