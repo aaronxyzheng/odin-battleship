@@ -11,10 +11,13 @@ class humanPlayer extends Player {
     async setShipPosition() {
         const shipPlacer = new shipPlaceMenu();
         const ships = await shipPlacer.getShipPositions();
+        console.log(ships);
         for(let ship of ships) {
-            this.gameBoard.placeShip(ship);
+            this.gameBoard.placeShip(...ship);
         }
+        shipPlacer.removeAll();
     }
+
     makeMove() {
         console.log("Human Player has moved");
     }

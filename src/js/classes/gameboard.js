@@ -25,6 +25,7 @@ class GameBoard {
     }
 
     placeShip(ship, rowStart, colStart, orientation) {
+
         if (rowStart < 0 || rowStart > 9 || colStart < 0 || colStart > 9) {
             throw new Error("Index out of range");
         }

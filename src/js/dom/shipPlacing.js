@@ -16,9 +16,9 @@ class shipPlaceMenu {
         this.placedShips = []; // Each child should be [shipObject, y, x, orientation]
     }
 
-    getShipPositions() {
+    async getShipPositions() {
         this.placeBoard();
-        this.bindCells();
+        await this.bindCells();
 
         return this.placedShips;
     }
@@ -29,35 +29,41 @@ class shipPlaceMenu {
     }
 
     bindCells() {
-        let orientation = "vertical";
-        const shipLength = this.ships[0][1];
-        const shipIndex = 0;
-
-        const button = document.querySelector("button") 
-        button.addEventListener("click", () => {
-            orientation = orientation === "vertical" ? "horizontal" : "vertical";
+        return new Promise((resolve) => {
+            let orientation = "vertical";
+            let shipLength = this.ships[0][1];
+            let shipIndex = 0;
+    
+            const button = document.querySelector("button") 
+            button.addEventListener("click", () => {
+                orientation = orientation === "vertical" ? "horizontal" : "vertical";
+            })
+            
+            // Bind Cells
+            for(const cell of this.boardDOM.querySelectorAll(".cell")) {
+                const x = parseInt(cell.getAttribute("x-axis"));
+                const y = parseInt(cell.getAttribute("y-axis"));
+    
+                cell.addEventListener("mouseenter", () => {
+                    this.clearHighlighted()
+                    const canHighlight = this.canHighlight(x, y, shipLength, orientation);
+                    this.highlight(x, y, shipLength, orientation, canHighlight)
+                })
+    
+                cell.addEventListener("click", () => {
+                    if(this.canHighlight(x, y, shipLength, orientation)) {
+                        this.placedShips.push([new Ship(shipLength), y, x, orientation])
+                        this.highlight(x, y, shipLength, orientation , true, true)
+                        shipIndex++;
+                        if(shipIndex >= this.ships.length) {
+                            resolve();
+                            return;
+                        }
+                        shipLength = this.ships[shipIndex][1];
+                    }      
+                })
+            }
         })
-        
-        // Bind Cells
-        for(const cell of this.boardDOM.querySelectorAll(".cell")) {
-            const x = parseInt(cell.getAttribute("x-axis"));
-            const y = parseInt(cell.getAttribute("y-axis"));
-
-            const values = [x, y, shipLength];
-
-            cell.addEventListener("mouseenter", () => {
-                this.clearHighlighted()
-                const canHighlight = this.canHighlight(...values, orientation);
-                this.highlight(...values, orientation, canHighlight)
-            })
-
-            cell.addEventListener("click", () => {
-                if(this.canHighlight(...values, orientation)) {
-                    this.placedShips.push([new Ship(shipLength), y, x, orientation])
-                    this.highlight(...values, orientation , true, true)
-                }      
-            })
-        }
 
         // Make cells empty if mouse off screen
         document.addEventListener('mouseover', (e) => {
@@ -111,6 +117,12 @@ class shipPlaceMenu {
         }   
     }
 
+    removeAll() {
+        const body = document.querySelector("body");
+        while(body.firstChild) {
+            body.firstChild.remove();
+        }
+    }
 
 }
 
