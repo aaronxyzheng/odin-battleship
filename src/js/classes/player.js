@@ -18,31 +18,35 @@ class humanPlayer extends Player {
         shipPlacer.removeAll();
     }
 
-    async makeMove(opponent, opponentBoard) { 
+    async makeMove(opponent, opponentBoard) {
         const controller = new AbortController();
 
         return new Promise((resolve) => {
             for (const cell of opponentBoard.querySelectorAll(".cell")) {
-                cell.addEventListener("click", () => {
-                    const result = this.attack(opponent, cell);
-                    if(result === "hitShip" || result === "hitNothing") {
-                        const hitSomething = result === "hitShip" ? true : false;
-                        GameBoard.markHit(cell, hitSomething);
-                        controller.abort();
-                        resolve(cell); // resolves the promise on a successful attack
-                    } 
-                }, { signal: controller.signal });
+                cell.addEventListener(
+                    "click",
+                    () => {
+                        const result = this.attack(opponent, cell);
+                        if (result === "hitShip" || result === "hitNothing") {
+                            const hitSomething = result === "hitShip" ? true : false;
+                            GameBoard.markHit(cell, hitSomething);
+                            controller.abort();
+                            resolve(cell); // resolves the promise on a successful attack
+                        }
+                    },
+                    { signal: controller.signal },
+                );
             }
         });
     }
 
     attack(opponent, DomCell) {
         const x = DomCell.getAttribute("x-axis");
-        const y = DomCell.getAttribute("y-axis")
-        const boardCell = opponent.gameBoard.board[y][x]
-        if(boardCell.hit) {
+        const y = DomCell.getAttribute("y-axis");
+        const boardCell = opponent.gameBoard.board[y][x];
+        if (boardCell.hit) {
             return "invalid";
-        } else if(boardCell.ship) {
+        } else if (boardCell.ship) {
             boardCell.ship.hit();
             boardCell.hit = true;
             return "hitShip";
@@ -73,8 +77,27 @@ class computerPlayer extends Player {
             }
         }
     }
-    makeMove() {
-        console.log("Computer has moved");
+    makeMove(opponent, opponentBoard) {
+        console.log([opponent, opponentBoard])
+        let move = null;
+        let hitShip = false;
+        let cell, x, y;
+        while (move === null) {
+            x = Math.floor(Math.random() * 10);
+            y = Math.floor(Math.random() * 10);
+            cell = opponent.gameBoard.board[y][x];
+            console.log(cell);
+            if (cell.hit === false) {
+                move = [x, y];
+                if (cell.ship !== null) hitShip = true;
+            }
+        }
+
+        if (hitShip) cell.ship.hit();
+        cell.hit = true;
+
+        const domCell = opponentBoard.querySelector(`.cell[x-axis="${x}"][y-axis="${y}"]`);
+        GameBoard.markHit(domCell, hitShip);
     }
 }
 

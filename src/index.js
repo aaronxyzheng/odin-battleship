@@ -12,6 +12,7 @@ class App {
         this.p2Board = null;
 
         this.gameOver = false;
+        this.winner = null;
         this.turn = 1;
     }
 
@@ -24,16 +25,33 @@ class App {
 
         setupGameUI(this.p1Board, this.p2Board);
         while(!this.gameOver) {
-            if(this.turn === 1) {
-                await this.playerOne.makeMove(this.playerTwo, this.p2Board)
-                this.turn = 2;
-            } else {
-                this.playerTwo.makeMove();
-                this.turn = 1;
-            }
+            await this.move();
+            this.checkGameOver();
         }
 
     }
+
+    async move() {
+        if(this.turn === 1) {
+            await this.playerOne.makeMove(this.playerTwo, this.p2Board)
+        } else {
+            this.playerTwo.makeMove(this.playerOne, this.p1Board);
+        }
+
+        this.turn = 1 - this.turn // Flips this.turn between 0 and 1
+    }
+
+    checkGameOver() {
+        if(this.playerOne.gameBoard.allShipsSunk()) {
+            this.winner = this.playerOne;
+            this.gameOver = true;
+        } else if(this.playerTwo.gameBoard.allShipsSunk()) {
+            this.winner = this.playerTwo;
+            this.gameOver = true;
+        }
+    }
+
+
 }
 
 const app = new App();
