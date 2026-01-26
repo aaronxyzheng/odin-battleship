@@ -2,9 +2,9 @@ import GameBoard from "../classes/gameboard";
 import Ship from "../classes/ship";
 
 class shipPlaceMenu {
-    constructor(playerBoard) {
+    constructor() {
         // Variables
-        this.boardDOM = GameBoard.createDOM();
+        this.boardDOM = new GameBoard().createDOM();
         this.ships = [
             ["carrier", 5],
             ["battleship", 4],

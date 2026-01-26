@@ -12,15 +12,44 @@ class humanPlayer extends Player {
     async setShipPosition() {
         const shipPlacer = new shipPlaceMenu();
         const ships = await shipPlacer.getShipPositions();
-        console.log(ships);
         for (let ship of ships) {
             this.gameBoard.placeShip(...ship);
         }
         shipPlacer.removeAll();
     }
 
-    makeMove() {
-        console.log("Human Player has moved");
+    async makeMove(opponent, opponentBoard) { 
+        const controller = new AbortController();
+
+        return new Promise((resolve) => {
+            for (const cell of opponentBoard.querySelectorAll(".cell")) {
+                cell.addEventListener("click", () => {
+                    const result = this.attack(opponent, cell);
+                    if(result === "hitShip" || result === "hitNothing") {
+                        const hitSomething = result === "hitShip" ? true : false;
+                        GameBoard.markHit(cell, hitSomething);
+                        controller.abort();
+                        resolve(cell); // resolves the promise on a successful attack
+                    } 
+                }, { signal: controller.signal });
+            }
+        });
+    }
+
+    attack(opponent, DomCell) {
+        const x = DomCell.getAttribute("x-axis");
+        const y = DomCell.getAttribute("y-axis")
+        const boardCell = opponent.gameBoard.board[y][x]
+        if(boardCell.hit) {
+            return "invalid";
+        } else if(boardCell.ship) {
+            boardCell.ship.hit();
+            boardCell.hit = true;
+            return "hitShip";
+        } else {
+            boardCell.hit = true;
+            return "hitNothing";
+        }
     }
 }
 

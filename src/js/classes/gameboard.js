@@ -100,10 +100,10 @@ class GameBoard {
         return allSunk;
     }
 
-    static createDOM() {
+    createDOM(empty = false) {
         const board = document.createElement("div");
         board.classList.add("board");
-
+    
         board.appendChild(document.createElement("div"));
         for (let i = 1; i <= 10; i++) {
             const xAxisLabel = document.createElement("div");
@@ -111,7 +111,7 @@ class GameBoard {
             xAxisLabel.classList.add("coordinate");
             board.appendChild(xAxisLabel);
         }
-
+    
         const letters = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"];
         for (let i = 1; i <= 10; i++) {
             const yAxisLabel = document.createElement("div");
@@ -123,13 +123,31 @@ class GameBoard {
                 cell.classList.add("cell");
                 cell.setAttribute("x-axis", j-1);
                 cell.setAttribute("y-axis", i-1);
+
+                if(empty === false && this.board[i-1][j-1].ship !== null) {
+                    cell.style.backgroundColor = "#699bf7";
+                }
+
                 board.appendChild(cell);
             }
         }
-
+    
         board.classList.add("player");
-
+    
         return board;
+    }
+
+    createEmptyDOM() {
+        const value = this.createDOM(true);
+        return value;
+    }
+
+    static markHit(cell, hitSomething) {
+        const circle = document.createElement("circle");
+        circle.classList.add("circle")
+        if(hitSomething) circle.classList.add("hit")
+
+        cell.appendChild(circle);
     }
 }
 

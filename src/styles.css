@@ -19,6 +19,7 @@ body {
     display: flex;
     flex-direction: column;
     gap: 50px;
+    height: 100vh;
     flex: 1;
     align-items: center;
     justify-content: center;
@@ -73,6 +74,19 @@ button:hover {
     border: 2px solid black;
     box-shadow: 2px 2px 0px 0px #000000;
     background-color: #ffffff;
+    position: relative;
 }
 
+.circle {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    height: 10px;
+    width: 10px;
+    border-radius: 50%;
+    background-color: grey
+}
 
+.circle.hit {
+    background-color: red;
+}
