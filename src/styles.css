@@ -79,10 +79,10 @@ button:hover {
 
 .circle {
     position: absolute;
-    top: 18px;
-    left: 18px;
-    height: 10px;
-    width: 10px;
+    top: 16px;
+    left: 16px;
+    height: 15px;
+    width: 15px;
     border-radius: 50%;
     background-color: grey
 }

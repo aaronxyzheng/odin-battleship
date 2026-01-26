@@ -77,27 +77,32 @@ class computerPlayer extends Player {
             }
         }
     }
-    makeMove(opponent, opponentBoard) {
-        console.log([opponent, opponentBoard])
-        let move = null;
-        let hitShip = false;
-        let cell, x, y;
-        while (move === null) {
-            x = Math.floor(Math.random() * 10);
-            y = Math.floor(Math.random() * 10);
-            cell = opponent.gameBoard.board[y][x];
-            console.log(cell);
-            if (cell.hit === false) {
-                move = [x, y];
-                if (cell.ship !== null) hitShip = true;
+    async makeMove(opponent, opponentBoard) {
+        return new Promise((resolve) => {
+            console.log([opponent, opponentBoard]);
+            let move = null;
+            let hitShip = false;
+            let cell, x, y;
+            while (move === null) {
+                x = Math.floor(Math.random() * 10);
+                y = Math.floor(Math.random() * 10);
+                cell = opponent.gameBoard.board[y][x];
+                console.log(cell);
+                if (cell.hit === false) {
+                    move = [x, y];
+                    if (cell.ship !== null) hitShip = true;
+                }
             }
-        }
 
-        if (hitShip) cell.ship.hit();
-        cell.hit = true;
+            if (hitShip) cell.ship.hit();
+            cell.hit = true;
 
-        const domCell = opponentBoard.querySelector(`.cell[x-axis="${x}"][y-axis="${y}"]`);
-        GameBoard.markHit(domCell, hitShip);
+            setTimeout(() => {
+                const domCell = opponentBoard.querySelector(`.cell[x-axis="${x}"][y-axis="${y}"]`);
+                GameBoard.markHit(domCell, hitShip);
+                resolve();
+            }, 1000);
+        });
     }
 }
 

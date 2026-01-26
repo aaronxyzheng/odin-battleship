@@ -29,13 +29,15 @@ class App {
             this.checkGameOver();
         }
 
+        alert("Game Over")
+
     }
 
     async move() {
         if(this.turn === 1) {
             await this.playerOne.makeMove(this.playerTwo, this.p2Board)
         } else {
-            this.playerTwo.makeMove(this.playerOne, this.p1Board);
+            await this.playerTwo.makeMove(this.playerOne, this.p1Board);
         }
 
         this.turn = 1 - this.turn // Flips this.turn between 0 and 1
